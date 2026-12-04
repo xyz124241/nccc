@@ -25,8 +25,8 @@ final class PetData {
    }
 
    static void init(org.bukkit.plugin.Plugin plugin) {
-      OWNER = new NamespacedKey(plugin.host(), "owner");
-      FLAGS = new NamespacedKey(plugin.host(), "flags");
+      OWNER = new NamespacedKey(plugin, "owner");
+      FLAGS = new NamespacedKey(plugin, "flags");
    }
 
    static boolean isPet(Entity e) {

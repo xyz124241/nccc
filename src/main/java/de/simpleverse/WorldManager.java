@@ -464,7 +464,7 @@ public final class WorldManager {
    }
 
    public List<String> completions() {
-      LinkedHashSet var1 = new LinkedHashSet();
+      LinkedHashSet<String> var1 = new LinkedHashSet<>();
 
       for (World var3 : Bukkit.getWorlds()) {
          var1.add(var3.getName());
@@ -579,7 +579,7 @@ public final class WorldManager {
    }
 
    public Map<String, Object> metaView(World var1) {
-      LinkedHashMap var2 = new LinkedHashMap();
+      LinkedHashMap<String, Object> var2 = new LinkedHashMap<>();
       String var3 = this.path(var1.getName());
       var2.put("alias", this.cfg.getString(var3 + ".alias", "-"));
       var2.put("mode", this.mode(var1));

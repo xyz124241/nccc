@@ -43,7 +43,7 @@ public final class SvtpCommand implements CommandExecutor, TabCompleter {
    }
 
    public List<String> onTabComplete(CommandSender var1, Command var2, String var3, String[] var4) {
-      ArrayList var5 = new ArrayList();
+      ArrayList<String> var5 = new ArrayList<>();
       if (var4.length == 1 && var1 instanceof Player var6) {
          boolean var7 = this.pl.opEverywhere(var6);
          String var8 = var4[0].toLowerCase(Locale.ROOT);
