@@ -1,0 +1,110 @@
+# ============================================================================
+# NeptunTab - Tab-Liste (Header/Footer/Namen) und Sidebar pro Gruppe und Welt
+# Nach dem Aendern: /ntab reload
+# ============================================================================
+# Farben: MiniMessage, z. B. <gradient:#00cfff:#ffffff>Text</gradient>, <red>, <bold>
+# Platzhalter: <player> <world> <online> <max> <group> <ping>
+# Mit PlaceholderAPI zusaetzlich alle %platzhalter% (z. B. %clan_name%, wenn das Clan-Modul laeuft)
+
+refresh-ticks: 40
+
+# Spieler in der Tab-Liste nach Gruppe sortieren und Prefix davorsetzen
+tablist-names:
+  enabled: true
+
+sidebar:
+  enabled: true        # Sidebar (Board an der Seite) global an/aus
+
+no-group-name: Spieler # Wert fuer <group>, wenn keine Gruppe passt
+no-group-prefix: "<gray>"
+
+# ---------------------------------------------------------------- GRUPPEN
+# Die REIHENFOLGE ist wichtig: Die erste Gruppe, bei der der Spieler die Berechtigung hat, gilt.
+# Der Schluessel ist der LuckPerms-Gruppenname (Berechtigung "group.<name>").
+# Eigene Berechtigung statt group.<name>: "permission: mein.recht"
+# Jede Gruppe darf haben: prefix, header, footer, sidebar. Was fehlt, kommt aus "default".
+groups:
+  owner:
+    prefix: "<red><bold>Owner </bold><white>"
+    header:
+      lines:
+        - "<gradient:#ff3333:#ffaa00><bold>NEPTUN SMP</bold></gradient>"
+        - "<red>Du bist Owner, <white><player>"
+  admin:
+    prefix: "<gold><bold>Admin </bold><white>"
+    header:
+      lines:
+        - "<gradient:#ffaa00:#ffff55><bold>NEPTUN SMP</bold></gradient>"
+        - "<gold>Team <gray>| <white><player>"
+  mod:
+    prefix: "<green><bold>Mod </bold><white>"
+  vip:
+    prefix: "<light_purple><bold>VIP </bold><white>"
+    sidebar:
+      title: "<light_purple><bold>VIP"
+      lines:
+        - "<gray>Spieler: <white><player>"
+        - "<gray>Welt: <aqua><world>"
+        - ""
+        - "<light_purple>Danke fuer deine Unterstuetzung!"
+        - "<gray>neptunsmp.de"
+
+# ---------------------------------------------------------------- STANDARD
+default:
+  header:
+    lines:
+      - "<gradient:#00cfff:#ffffff><bold>NEPTUN SMP</bold></gradient>"
+      - "<gray>Willkommen <white><player></white>!"
+  footer:
+    lines:
+      - "<gray>Welt: <aqua><world>"
+      - "<gray>Online: <white><online>/<max>"
+  sidebar:
+    title: "<gradient:#00cfff:#ffffff><bold>NEPTUN"
+    lines:
+      - "<gray>Spieler: <white><player>"
+      - "<gray>Rang: <white><group>"
+      - "<gray>Welt: <aqua><world>"
+      - "<gray>Online: <white><online>/<max>"
+      - ""
+      - "<aqua>neptunsmp.de"
+
+# ---------------------------------------------------------------- WELTEN
+# Schluessel = Weltname (der Name, den du bei SimpleVerse vergibst).
+# Nether/End einer Welt (z. B. pvp_nether) benutzen automatisch die Einstellungen der Hauptwelt (pvp).
+# Pro Welt duerfen header, footer, sidebar und "groups:" (Gruppe-in-dieser-Welt) gesetzt werden.
+worlds:
+  lobby:
+    header:
+      lines:
+        - "<gradient:#00cfff:#ffffff><bold>NEPTUN LOBBY</bold></gradient>"
+        - "<gray>Spieler: <white><player>"
+    footer:
+      lines:
+        - "<aqua>Viel Spass!"
+    sidebar:
+      title: "<aqua><bold>LOBBY"
+      lines:
+        - "<gray>Online: <white><online>/<max>"
+        - ""
+        - "<aqua>/sv pvp <gray>- zum PvP"
+  pvp:
+    header:
+      lines:
+        - "<gradient:#ff3333:#ffaa00><bold>NEPTUN PVP</bold></gradient>"
+    footer:
+      lines:
+        - "<gray>Online: <white><online>/<max>"
+    sidebar:
+      title: "<red><bold>PVP"
+      lines:
+        - "<gray>Spieler: <white><player>"
+        - "<gray>Ping: <white><ping>ms"
+        - ""
+        - "<red>Viel Erfolg!"
+    # Beispiel: eigene Sidebar nur fuer Owner in der Welt pvp
+    # groups:
+    #   owner:
+    #     sidebar:
+    #       title: "<red>PVP Owner"
+    #       lines: ["<white>Du bist Owner"]
